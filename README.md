@@ -2,7 +2,7 @@
 
 > **Subsystem:** AI / LLM Engineering Module  
 > **Parent Project:** DevFix AI — AI-Powered VS Code Debugging Extension  
-> **Developer:** Kunal Singhal  
+> **Developer:** Abhishek  
 > **Role:** AI / LLM Developer  
 > **Branch:** `kunal-ai-engine`
 
