@@ -1,0 +1,159 @@
+{
+  "name": "devfix-ai-vscode",
+  "displayName": "DevFix AI — Autonomous Bug Detection & Debugging",
+  "description": "Autonomous AI-driven bug detection, OWASP security auditing, stack trace root-cause analysis, local vector context, and one-click verified patch fixes inside VS Code.",
+  "version": "0.1.0",
+  "publisher": "devfix-ai",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Debuggers",
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devfix.scanFile",
+        "title": "DevFix AI: Scan Active File for Bugs & Security Issues",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "devfix.scanWorkspace",
+        "title": "DevFix AI: Scan Workspace",
+        "icon": "$(search)"
+      },
+      {
+        "command": "devfix.fixIssue",
+        "title": "DevFix AI: Generate One-Click Automated Fix",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "devfix.analyzeStackTrace",
+        "title": "DevFix AI: Analyze Stack Trace / Terminal Log",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "devfix.indexWorkspace",
+        "title": "DevFix AI: Index Repository Vector Embeddings",
+        "icon": "$(database)"
+      },
+      {
+        "command": "devfix.togglePrivacyMode",
+        "title": "DevFix AI: Toggle Enterprise Local Privacy Mode",
+        "icon": "$(lock)"
+      },
+      {
+        "command": "devfix.setApiKey",
+        "title": "DevFix AI: Configure Cloud LLM API Key (SecretStorage)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "devfix.fixIssue",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "devfix.scanFile",
+          "group": "devfix@1"
+        },
+        {
+          "command": "devfix.fixIssue",
+          "group": "devfix@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "devfix.scanFile",
+          "when": "view == devfix.sidebarView",
+          "group": "navigation"
+        },
+        {
+          "command": "devfix.indexWorkspace",
+          "when": "view == devfix.sidebarView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devfix-ai",
+          "title": "DevFix AI",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "devfix-ai": [
+        {
+          "type": "webview",
+          "id": "devfix.sidebarView",
+          "name": "DevFix AI Assistant"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DevFix AI",
+      "properties": {
+        "devfix.provider": {
+          "type": "string",
+          "enum": ["synthesizer", "ollama", "localai", "cloud"],
+          "default": "ollama",
+          "description": "Active LLM backend provider."
+        },
+        "devfix.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:7b",
+          "description": "Model identifier for bug analysis and patch synthesis."
+        },
+        "devfix.privacyMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enforce strict local-only processing (blocks external Cloud/Web traffic)."
+        },
+        "devfix.agentMode": {
+          "type": "string",
+          "enum": ["auto", "instant", "smart", "deep"],
+          "default": "auto",
+          "description": "Reasoning mode (Auto selects via ComplexityDetector)."
+        },
+        "devfix.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Local Ollama base URL."
+        },
+        "devfix.localAIUrl": {
+          "type": "string",
+          "default": "http://localhost:8080/v1",
+          "description": "LocalAI OpenAI-compatible base URL."
+        },
+        "devfix.autoScanOnType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run real-time AST & OWASP security diagnostics as you edit."
+        },
+        "devfix.autoScanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run AST & security scan whenever a file is saved."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -w -p ./"
+  }
+}
