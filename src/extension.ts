@@ -110,7 +110,7 @@ async function writeTaskNoteFromResult(
   try {
     const config = vscode.workspace.getConfiguration("fixCode");
     const enableTaskNotes = config.get<boolean>("enableTaskNotes", true);
-    const taskNotesFile = config.get<string>("taskNotesFile", "MAKURO_NOTE.md");
+    const taskNotesFile = config.get<string>("taskNotesFile", "DEVFIX_NOTE.md");
 
     if (!enableTaskNotes) {
       return;
@@ -171,7 +171,7 @@ async function writeTaskNoteFromResult(
 
 export function activate(context: vscode.ExtensionContext) {
   console.log("===================================");
-  console.log("Fix Code with makuro - ACTIVATING");
+  console.log("DevFix - ACTIVATING");
   console.log("Version: 1.0.19");
   console.log("===================================");
 
@@ -180,7 +180,7 @@ export function activate(context: vscode.ExtensionContext) {
   if (!hasShownWelcome) {
     vscode.window
       .showInformationMessage(
-        "✨ Fix Code with makuro activated! Select code and right-click to get started.",
+        "✨ DevFix activated! Select code and right-click to get started.",
         "Open Commands",
         "Set API Key"
       )
@@ -647,7 +647,7 @@ Tip: Use "Fix Code: Select Default Model" to change`;
   context.subscriptions.push(
     vscode.commands.registerCommand("fixCode.openTaskNotes", async () => {
       const config = vscode.workspace.getConfiguration("fixCode");
-      const taskNotesFile = config.get<string>("taskNotesFile", "MAKURO_NOTE.md");
+      const taskNotesFile = config.get<string>("taskNotesFile", "DEVFIX_NOTE.md");
       const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
 
       if (!workspaceFolder) {
@@ -689,7 +689,7 @@ Tip: Use "Fix Code: Select Default Model" to change`;
   context.subscriptions.push(
     vscode.commands.registerCommand("fixCode.clearTaskNotes", async () => {
       const config = vscode.workspace.getConfiguration("fixCode");
-      const taskNotesFile = config.get<string>("taskNotesFile", "MAKURO_NOTE.md");
+      const taskNotesFile = config.get<string>("taskNotesFile", "DEVFIX_NOTE.md");
       const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
 
       if (!workspaceFolder) {
@@ -734,7 +734,7 @@ Tip: Use "Fix Code: Select Default Model" to change`;
   context.subscriptions.push(
     vscode.commands.registerCommand("fixCode.taskNotesStats", async () => {
       const config = vscode.workspace.getConfiguration("fixCode");
-      const taskNotesFile = config.get<string>("taskNotesFile", "MAKURO_NOTE.md");
+      const taskNotesFile = config.get<string>("taskNotesFile", "DEVFIX_NOTE.md");
       const enableTaskNotes = config.get<boolean>("enableTaskNotes", true);
       const workspaceFolder = vscode.workspace.workspaceFolders?.[0];
 
@@ -799,7 +799,7 @@ Tip: Use "Fix Code: Select Default Model" to change`;
   // Log successful activation
   const commandCount = context.subscriptions.length;
   console.log(`✓ All commands registered (${commandCount} subscriptions)`);
-  console.log("✓ Fix Code with makuro - READY");
+  console.log("✓ DevFix - READY");
   console.log("===================================");
 }
 
@@ -1039,7 +1039,7 @@ async function callOpenRouterWithContinuation(
         "Content-Type": "application/json",
         "Authorization": `Bearer ${apiKey}`,
         "HTTP-Referer": "https://github.com/malik-kurosaki/fix-code-makuro",
-        "X-Title": "Fix Code Makuro",
+        "X-Title": "DevFix",
       },
       body: JSON.stringify({
         model: model,

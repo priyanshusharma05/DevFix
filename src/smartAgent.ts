@@ -803,7 +803,7 @@ async function callAI(
           Authorization: `Bearer ${apiKey}`,
           "HTTP-Referer":
             "https://github.com/malikkurosaki/fix-code-makuro",
-          "X-Title": "Fix Code Makuro",
+          "X-Title": "DevFix",
         },
         body: JSON.stringify({
           model: model,

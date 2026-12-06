@@ -1,6 +1,6 @@
 {
-  "name": "fix-code-makuro",
-  "displayName": "Fix Code with makuro",
+  "name": "devfix",
+  "displayName": "DevFix",
   "description": "AI-powered code fixing and improvement using OpenRouter (Claude, GPT, Gemini, Llama)",
   "version": "1.0.20",
   "publisher": "malikkurosaki",
@@ -22,7 +22,7 @@
     "code-fix",
     "refactor",
     "code-improvement",
-    "makuro"
+    "devfix"
   ],
   "activationEvents": [
     "onStartupFinished",
@@ -42,7 +42,7 @@
     "commands": [
       {
         "command": "fixCode.open",
-        "title": "Fix Code with makuro",
+        "title": "DevFix",
         "category": "Fix Code",
         "icon": "$(wand)"
       },
@@ -284,7 +284,7 @@
         },
         "fixCode.taskNotesFile": {
           "type": "string",
-          "default": "MAKURO_NOTE.md",
+          "default": "DEVFIX_NOTE.md",
           "description": "File path for task notes (relative to workspace root or absolute path)"
         }
       }

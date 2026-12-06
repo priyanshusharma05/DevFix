@@ -223,7 +223,7 @@ export async function writeTaskNote(
       existingContent = fs.readFileSync(filePath, "utf-8");
     } else {
       // Create file with header
-      existingContent = `# MAKURO Task Notes\n\nThis file contains a summary of tasks performed by the Fix Code AI agent.\nThe most recent tasks appear at the top.\n\n---\n\n`;
+      existingContent = `# DevFix Task Notes\n\nThis file contains a summary of tasks performed by the Fix Code AI agent.\nThe most recent tasks appear at the top.\n\n---\n\n`;
     }
 
     // Prepend new summary (newest on top)

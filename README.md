@@ -1,6 +1,6 @@
-# Fix Code with makuro
+# DevFix
 
-AI-powered code fixing and improvement extension for Visual Studio Code using makuro.
+AI-powered code fixing and improvement extension for Visual Studio Code using devfix.
 
 ## ✨ Features
 
@@ -47,14 +47,14 @@ The extension will prompt for your API key on first use, or you can:
 ### Method 2: Text Selection
 
 1. Select code you want to fix
-2. Right-click → **"Fix Code with makuro"**
+2. Right-click → **"DevFix"**
 3. Or use keyboard shortcut: `Ctrl+Shift+F` (Windows/Linux) or `Cmd+Shift+F` (Mac)
 
 ### Method 3: Command Palette
 
 1. Press `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (Mac)
 2. Type "Fix Code"
-3. Select **"Fix Code: Fix Code with makuro"**
+3. Select **"Fix Code: DevFix"**
 
 ## 🎯 Example Prompts
 
@@ -71,33 +71,33 @@ The extension will prompt for your API key on first use, or you can:
 
 Access settings via `File > Preferences > Settings` and search for "Fix Code":
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| **Core Settings** | | |
-| `fixCode.model` | `claude-sonnet-4.5` | AI model to use (via OpenRouter) |
-| `fixCode.maxTokens` | `4096` | Maximum response length |
-| `fixCode.autoApply` | `true` | Auto-apply without confirmation |
-| **Smart Mode** | | |
-| `fixCode.useSmartMode` | `true` | Enable smart mode (recommended) |
-| `fixCode.cacheDuration` | `5` | Cache duration in minutes (1-60) |
-| **Validation** | | |
-| `fixCode.enableValidation` | `true` | Enable code validation (recommended) |
-| `fixCode.maxRetries` | `2` | Max retry attempts for validation (0-5) |
-| `fixCode.showValidationDetails` | `true` | Show validation results |
-| **Autonomous Actions** | | |
-| `fixCode.allowPackageInstall` | `true` | Auto-install npm packages |
-| `fixCode.allowFileCreation` | `true` | Auto-create files |
-| `fixCode.allowFolderCreation` | `true` | Auto-create folders |
-| `fixCode.allowFileModification` | `true` | Auto-modify existing files |
-| `fixCode.allowScriptExecution` | `false` | Auto-run npm scripts (caution!) |
-| `fixCode.allowGitOperations` | `false` | Auto git operations (caution!) |
-| `fixCode.allowFormatting` | `true` | Auto-format code |
-| `fixCode.requireConfirmation` | `false` | Require confirmation for actions |
-| **Task Notes** | | |
-| `fixCode.enableTaskNotes` | `true` | Enable task notes (like Claude Code summaries) |
-| `fixCode.taskNotesFile` | `MAKURO_NOTE.md` | File path for task notes |
-| **Web Search** | | |
-| `fixCode.enableWebSearch` | `true` | Allow AI to search the web |
+| Setting                         | Default             | Description                                    |
+| ------------------------------- | ------------------- | ---------------------------------------------- |
+| **Core Settings**               |                     |                                                |
+| `fixCode.model`                 | `claude-sonnet-4.5` | AI model to use (via OpenRouter)               |
+| `fixCode.maxTokens`             | `4096`              | Maximum response length                        |
+| `fixCode.autoApply`             | `true`              | Auto-apply without confirmation                |
+| **Smart Mode**                  |                     |                                                |
+| `fixCode.useSmartMode`          | `true`              | Enable smart mode (recommended)                |
+| `fixCode.cacheDuration`         | `5`                 | Cache duration in minutes (1-60)               |
+| **Validation**                  |                     |                                                |
+| `fixCode.enableValidation`      | `true`              | Enable code validation (recommended)           |
+| `fixCode.maxRetries`            | `2`                 | Max retry attempts for validation (0-5)        |
+| `fixCode.showValidationDetails` | `true`              | Show validation results                        |
+| **Autonomous Actions**          |                     |                                                |
+| `fixCode.allowPackageInstall`   | `true`              | Auto-install npm packages                      |
+| `fixCode.allowFileCreation`     | `true`              | Auto-create files                              |
+| `fixCode.allowFolderCreation`   | `true`              | Auto-create folders                            |
+| `fixCode.allowFileModification` | `true`              | Auto-modify existing files                     |
+| `fixCode.allowScriptExecution`  | `false`             | Auto-run npm scripts (caution!)                |
+| `fixCode.allowGitOperations`    | `false`             | Auto git operations (caution!)                 |
+| `fixCode.allowFormatting`       | `true`              | Auto-format code                               |
+| `fixCode.requireConfirmation`   | `false`             | Require confirmation for actions               |
+| **Task Notes**                  |                     |                                                |
+| `fixCode.enableTaskNotes`       | `true`              | Enable task notes (like Claude Code summaries) |
+| `fixCode.taskNotesFile`         | `DEVFIX_NOTE.md`    | File path for task notes                       |
+| **Web Search**                  |                     |                                                |
+| `fixCode.enableWebSearch`       | `true`              | Allow AI to search the web                     |
 
 ### Available Models
 
@@ -115,17 +115,20 @@ Access settings via `File > Preferences > Settings` and search for "Fix Code":
 Want to know which model you're using?
 
 **Command Palette:**
+
 ```
 Fix Code: Show Current Model Info
 ```
 
 **What you'll see:**
+
 - 🤖 Current model name & provider
 - ⚙️ Your configuration settings
 - ⚡ Expected performance times
 - 🎯 Quick actions to change model
 
 **Example output:**
+
 ```
 🤖 Current Model Configuration
 
@@ -162,7 +165,9 @@ Your Request → Analyze Complexity → Choose Mode → Apply Fix ✅
 ### Three Automatic Modes
 
 #### ⚡ INSTANT Mode
+
 **For simple tasks:**
+
 - Fix typos
 - Format code
 - Add comments
@@ -174,7 +179,9 @@ Your Request → Analyze Complexity → Choose Mode → Apply Fix ✅
 **Example:** "fix typo" → ⚡ Done in 1.5s
 
 #### 🧠 SMART Mode (Most Common)
+
 **For medium complexity:**
+
 - Refactor functions
 - Add error handling
 - Improve code quality
@@ -186,7 +193,9 @@ Your Request → Analyze Complexity → Choose Mode → Apply Fix ✅
 **Example:** "refactor to async/await" → 🧠 Done in 3.5s with cache
 
 #### 🔬 DEEP Mode
+
 **For complex tasks:**
+
 - Implement features
 - Architecture changes
 - Complex refactoring
@@ -200,12 +209,14 @@ Your Request → Analyze Complexity → Choose Mode → Apply Fix ✅
 ### Intelligent Caching
 
 **What gets cached:**
+
 - Project structure
 - Common patterns
 - Dependencies
 - Framework detection
 
 **Benefits:**
+
 - 5x faster for repeated tasks
 - No redundant analysis
 - Smart invalidation
@@ -215,15 +226,16 @@ Your Request → Analyze Complexity → Choose Mode → Apply Fix ✅
 
 ### Performance
 
-| Task Type | Old System | Smart Agent | Improvement |
-|-----------|-----------|-------------|-------------|
-| Simple fix | 5s | 1-2s | **2.5x faster** |
-| Refactoring | 25s | 3-5s | **5x faster** |
-| Complex | 40s | 5-10s | **4x faster** |
+| Task Type   | Old System | Smart Agent | Improvement     |
+| ----------- | ---------- | ----------- | --------------- |
+| Simple fix  | 5s         | 1-2s        | **2.5x faster** |
+| Refactoring | 25s        | 3-5s        | **5x faster**   |
+| Complex     | 40s        | 5-10s       | **4x faster**   |
 
 ### Zero Configuration
 
 The agent automatically:
+
 - ✅ Detects task complexity
 - ✅ Chooses best mode
 - ✅ Manages caching
@@ -242,6 +254,7 @@ AI generates code → Validate → Errors? → Retry with fix → Clean code ✅
 ```
 
 **What gets validated:**
+
 - ✅ Syntax errors (TypeScript/JavaScript/Python)
 - ✅ Type errors (TypeScript)
 - ✅ Unmatched brackets/braces
@@ -251,6 +264,7 @@ AI generates code → Validate → Errors? → Retry with fix → Clean code ✅
 ### Intelligent Retry
 
 If errors are found:
+
 1. AI receives error context
 2. Generates corrected code
 3. Validates again
@@ -261,6 +275,7 @@ If errors are found:
 ### Example
 
 **AI's first attempt:**
+
 ```typescript
 async function getData {  // ❌ Missing ()
   return await fetch('/api');
@@ -270,9 +285,11 @@ async function getData {  // ❌ Missing ()
 **Validation:** ❌ Syntax error detected
 
 **AI's second attempt:**
+
 ```typescript
-async function getData() {  // ✅ Fixed!
-  return await fetch('/api');
+async function getData() {
+  // ✅ Fixed!
+  return await fetch("/api");
 }
 ```
 
@@ -282,13 +299,14 @@ async function getData() {  // ✅ Fixed!
 
 ```json
 {
-  "fixCode.enableValidation": true,    // Auto-validate (recommended)
-  "fixCode.maxRetries": 2,             // Retry attempts
+  "fixCode.enableValidation": true, // Auto-validate (recommended)
+  "fixCode.maxRetries": 2, // Retry attempts
   "fixCode.showValidationDetails": true // Show error details
 }
 ```
 
 **Success Rate:**
+
 - 95% pass first try
 - 4% fixed on retry
 - 1% need review
@@ -302,6 +320,7 @@ async function getData() {  // ✅ Fixed!
 The AI can now perform actions automatically without confirmation:
 
 **What AI Can Do:**
+
 - 📦 **Install Packages** - Missing React? AI installs it automatically
 - 📁 **Create Folders** - Needs folder structure? AI creates it
 - 📄 **Create Files** - New component? AI creates the file
@@ -309,6 +328,7 @@ The AI can now perform actions automatically without confirmation:
 - 💅 **Format Code** - Auto-format after changes
 
 **Example:**
+
 ```
 You: "create a Button component with TypeScript"
 
@@ -337,19 +357,20 @@ Result: Complete component ready in 10 seconds!
 
 ```json
 {
-  "fixCode.allowPackageInstall": true,      // Install npm packages
-  "fixCode.allowFileCreation": true,        // Create files
-  "fixCode.allowFolderCreation": true,      // Create folders
-  "fixCode.allowFileModification": true,    // Modify existing files
-  "fixCode.allowScriptExecution": false,    // Run scripts (disabled)
-  "fixCode.allowGitOperations": false,      // Git ops (disabled)
-  "fixCode.requireConfirmation": false      // Ask before each action
+  "fixCode.allowPackageInstall": true, // Install npm packages
+  "fixCode.allowFileCreation": true, // Create files
+  "fixCode.allowFolderCreation": true, // Create folders
+  "fixCode.allowFileModification": true, // Modify existing files
+  "fixCode.allowScriptExecution": false, // Run scripts (disabled)
+  "fixCode.allowGitOperations": false, // Git ops (disabled)
+  "fixCode.requireConfirmation": false // Ask before each action
 }
 ```
 
 ### Examples
 
 **1. Install Missing Package**
+
 ```
 Request: "use axios for API calls"
 Action: AI automatically runs `npm install axios`
@@ -357,6 +378,7 @@ Result: Package installed + code ready
 ```
 
 **2. Create Project Structure**
+
 ```
 Request: "create auth system"
 Actions:
@@ -367,6 +389,7 @@ Result: Complete auth setup in seconds
 ```
 
 **3. Multi-File Setup**
+
 ```
 Request: "add Redux store"
 Actions:
@@ -384,6 +407,7 @@ Result: Redux fully configured
 ### AI Explains What It Did
 
 After each task, the AI automatically writes a summary of what it accomplished - just like Claude Code! This helps you:
+
 - ✅ Understand what changes were made
 - ✅ Track actions taken (packages installed, files created, etc.)
 - ✅ Review web searches performed
@@ -392,23 +416,27 @@ After each task, the AI automatically writes a summary of what it accomplished -
 
 ### Automatic Note Creation
 
-Every successful task generates a detailed note in `MAKURO_NOTE.md` including:
+Every successful task generates a detailed note in `DEVFIX_NOTE.md` including:
 
 **📋 What You'll See:**
+
 ```markdown
 ## 📝 Task Summary - Jan 21, 2026, 10:30:45
 
 **Status:** ✅ SUCCESS | **Mode:** 🧠 SMART | **Time:** 3.45s
 
 ### 🎯 User Request
+
 > Refactor this function to use async/await
 
 ### 📄 Code Context
+
 - **File:** `api/users.ts`
 - **Language:** typescript
 - **Lines:** 25 lines
 
 ### 🔨 What I Did
+
 - Refactored code to improve structure and readability
 - Converted code to use async/await pattern
 - Used cached project context for faster response
@@ -417,23 +445,29 @@ Every successful task generates a detailed note in `MAKURO_NOTE.md` including:
 ### 📦 Changes Made
 
 **Packages Installed:**
+
 - 📦 axios
 
 **Files Modified:**
+
 - `api/users.ts`
 
 ### 🌐 Web Search Used
 
 **Search 1:**
+
 - Query: "async/await best practices TypeScript"
 - Results: 5 found
 - Sources: stackoverflow.com, developer.mozilla.org, typescript.org
 
 ### 🛡️ Code Validation
+
 - ✅ **Passed** - Clean, error-free code generated
 
 ### 🎉 Result
+
 ✅ **Task completed successfully!**
+
 - Code validated and error-free
 - 4 action(s) performed
 
@@ -444,18 +478,18 @@ Every successful task generates a detailed note in `MAKURO_NOTE.md` including:
 
 ```json
 {
-  "fixCode.enableTaskNotes": true,           // Enable task notes (default)
-  "fixCode.taskNotesFile": "MAKURO_NOTE.md"  // File location
+  "fixCode.enableTaskNotes": true, // Enable task notes (default)
+  "fixCode.taskNotesFile": "DEVFIX_NOTE.md" // File location
 }
 ```
 
 ### Commands
 
-| Command | Description |
-|---------|-------------|
-| `Fix Code: Open Task Notes` | Open task notes file |
-| `Fix Code: Clear Task Notes` | Clear all task history |
-| `Fix Code: Show Task Notes Statistics` | View notes statistics |
+| Command                                | Description            |
+| -------------------------------------- | ---------------------- |
+| `Fix Code: Open Task Notes`            | Open task notes file   |
+| `Fix Code: Clear Task Notes`           | Clear all task history |
+| `Fix Code: Show Task Notes Statistics` | View notes statistics  |
 
 ### Benefits
 
@@ -468,30 +502,34 @@ Every successful task generates a detailed note in `MAKURO_NOTE.md` including:
 ### Example Use Cases
 
 **Development Review:**
+
 ```bash
 # Check what AI did this morning
-code MAKURO_NOTE.md
+code DEVFIX_NOTE.md
 # See: 5 refactorings, 2 packages installed, 3 files created
 ```
 
 **Team Collaboration:**
+
 ```bash
 # Commit task notes with changes
-git add MAKURO_NOTE.md
+git add DEVFIX_NOTE.md
 git commit -m "AI refactored authentication system"
 # Team can review AI's work summary
 ```
 
 **Performance Analysis:**
+
 ```bash
 # Find slow operations
-grep "Time:" MAKURO_NOTE.md
+grep "Time:" DEVFIX_NOTE.md
 # Optimize prompts for faster results
 ```
 
 ### Privacy Note
 
 Task notes are stored **locally** in your project. They contain:
+
 - ✅ Your prompts and requests
 - ✅ File names and actions taken
 - ✅ Web search queries (not your code)
@@ -506,30 +544,36 @@ Safe to commit to git!
 The agent analyzes your request using keywords and code size:
 
 **Simple Keywords → ⚡ INSTANT:**
+
 - "fix typo", "format", "add comment", "indent"
 - Code < 10 lines
 
 **Medium Keywords → 🧠 SMART:**
+
 - "refactor", "improve", "optimize", "add types"
 - Code 10-100 lines
 
 **Complex Keywords → 🔬 DEEP:**
+
 - "implement", "create", "build", "architect"
 - Code > 100 lines
 
 ### Caching Strategy
 
 **First Request:**
+
 ```
 Request → Build Cache (2s) → AI Call (4s) = 6s total
 ```
 
 **Subsequent Requests (within 5 min):**
+
 ```
 Request → Use Cache (0.5s) → AI Call (4s) = 4.5s total
 ```
 
 **Cache includes:**
+
 - Project structure (folders & files)
 - Framework detection (React, Vue, Next.js, etc.)
 - Key dependencies
@@ -540,6 +584,7 @@ Request → Use Cache (0.5s) → AI Call (4s) = 4.5s total
 **Auto-refresh:** Cache expires after 5 minutes (configurable)
 
 **Manual control:**
+
 ```
 Fix Code: Clear Project Cache     - Refresh project context
 Fix Code: Clear All Caches        - Clear everything
@@ -547,25 +592,26 @@ Fix Code: Show Cache Statistics   - Check cache status
 ```
 
 **When to clear cache:**
+
 - After major project changes
 - When dependencies updated
 - If getting stale suggestions
 
 ## 🔧 Commands
 
-| Command | Description |
-|---------|-------------|
-| `Fix Code: Fix Code with makuro` | Fix selected code |
-| `Fix Code: Set API Key` | Update API key |
-| `Fix Code: Reset API Key` | Remove stored API key |
-| `Fix Code: Select Default Model` | Choose AI model |
-| `Fix Code: Show Current Model Info` | View active model details |
-| `Fix Code: Clear Project Cache` | Clear current project cache |
-| `Fix Code: Clear All Caches` | Clear all project caches |
-| `Fix Code: Show Cache Statistics` | View cache information |
-| `Fix Code: Open Task Notes` | Open task notes file |
-| `Fix Code: Clear Task Notes` | Clear all task notes |
-| `Fix Code: Show Task Notes Statistics` | View task notes statistics |
+| Command                                | Description                 |
+| -------------------------------------- | --------------------------- |
+| `Fix Code: DevFix`                     | Fix selected code           |
+| `Fix Code: Set API Key`                | Update API key              |
+| `Fix Code: Reset API Key`              | Remove stored API key       |
+| `Fix Code: Select Default Model`       | Choose AI model             |
+| `Fix Code: Show Current Model Info`    | View active model details   |
+| `Fix Code: Clear Project Cache`        | Clear current project cache |
+| `Fix Code: Clear All Caches`           | Clear all project caches    |
+| `Fix Code: Show Cache Statistics`      | View cache information      |
+| `Fix Code: Open Task Notes`            | Open task notes file        |
+| `Fix Code: Clear Task Notes`           | Clear all task notes        |
+| `Fix Code: Show Task Notes Statistics` | View task notes statistics  |
 
 ## 🛠️ Development
 
@@ -578,8 +624,8 @@ Fix Code: Show Cache Statistics   - Check cache status
 
 ```bash
 # Clone repository
-git clone https://github.com/malikkurosaki/fix-code-makuro
-cd fix-code-makuro
+git clone https://github.com/priyanshusharma05/DevFix
+cd DevFix
 
 # Install dependencies
 npm install
@@ -594,7 +640,7 @@ npm run compile
 ### Project Structure
 
 ```
-fix-code-makuro/
+DevFix/
 ├── src/
 │   ├── extension.ts           # Main extension code
 │   └── FixCodeLensProvider.ts # CodeLens provider
@@ -613,37 +659,23 @@ fix-code-makuro/
 ## 🐛 Troubleshooting
 
 ### "No active editor found"
+
 Make sure you have a file open and code selected.
 
 ### "API Key is required"
+
 Set your API key using `Fix Code: Set API Key` command.
 
 ### "API request failed: 401"
+
 Your OpenRouter API key is invalid. Reset it with `Fix Code: Reset API Key` and enter a new one.
 
 ### CodeLens not showing
+
 Try:
+
 1. Reload VSCode window (`Ctrl+R` or `Cmd+R`)
 2. Check if CodeLens is enabled in settings
 3. Ensure file is saved with proper extension
-
-## 📄 License
-
-MIT License - See LICENSE file for details
-
-## 🙏 Credits
-
-Built with ❤️ using [OpenRouter](https://openrouter.ai) providing access to multiple AI models (Claude, GPT, Gemini, Llama)
-
-## 👨‍💻 Author
-
-**malik kurosaki** - [GitHub](https://github.com/malikkurosaki)
-
-## 📮 Support
-
-- Report issues on [GitHub Issues](https://github.com/malikkurosaki/fix-code-makuro/issues)
-- Star the repo if you find it useful!
-
----
 
 **Note**: This extension requires an OpenRouter API key and will incur API usage costs based on your usage.

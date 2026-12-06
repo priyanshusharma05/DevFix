@@ -26,26 +26,26 @@ export class FixCodeActionProvider implements vscode.CodeActionProvider {
 
     // Create the code action
     const action = new vscode.CodeAction(
-      "✨ Fix Code with makuro",
+      "✨ DevFix",
       vscode.CodeActionKind.QuickFix
     );
 
     action.command = {
       command: "fixCode.open",
-      title: "Fix Code with makuro",
-      tooltip: "Use makuro AI to fix or improve the selected code",
+      title: "DevFix",
+      tooltip: "Use DevFix AI to fix or improve the selected code",
     };
 
     // Also create a refactor action
     const refactorAction = new vscode.CodeAction(
-      "🔧 Improve Code with makuro",
+      "🔧 Improve Code with DevFix",
       vscode.CodeActionKind.RefactorRewrite
     );
 
     refactorAction.command = {
       command: "fixCode.open",
-      title: "Improve Code with makuro",
-      tooltip: "Use makuro AI to refactor or improve the selected code",
+      title: "Improve Code with DevFix",
+      tooltip: "Use DevFix AI to refactor or improve the selected code",
     };
 
     return [action, refactorAction];

@@ -432,7 +432,7 @@ export class AgentOrchestrator {
             "Content-Type": "application/json",
             Authorization: `Bearer ${this.task.config.apiKey}`,
             "HTTP-Referer": "https://github.com/malik-kurosaki/fix-code-makuro",
-            "X-Title": "Fix Code Makuro - Agent",
+            "X-Title": "DevFix - Agent",
           },
           body: JSON.stringify({
             model: this.task.config.model,
